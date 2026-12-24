@@ -1,0 +1,25 @@
+name: Docker CI Pipeline
+
+on:
+  push:
+    branches:
+      - main
+
+jobs:
+  build-and-test:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Get repository code
+        uses: actions/checkout@v4
+
+      - name: Build Docker image
+        run: docker build -t my-first-website .
+
+      - name: Test Docker image
+        run: docker run -d -p 8080:80 --name test-website my-first-website
+
+      - name: Check website
+        run: curl --fail --retry 10 --retry-connrefused --retry-delay 2 http://localhost:8080
+
+
